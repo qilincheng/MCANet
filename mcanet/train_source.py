@@ -28,7 +28,7 @@ def train_source_epoch(model, loader, optimizer, loss_fn, device):
 
 
 def train_source_stage(model, loader, optimizer, loss_fn, device, epochs,
-                       checkpoint_dir, previous_checkpoint=None):
+                       checkpoint_dir, previous_stage_dir=None):
     """Initialize from a preceding stage and save the final model state."""
     from pathlib import Path
     import torch
@@ -36,8 +36,9 @@ def train_source_stage(model, loader, optimizer, loss_fn, device, epochs,
     if epochs < 1:
         raise ValueError("epochs must be positive")
 
-    if previous_checkpoint is not None:
-        state = torch.load(previous_checkpoint, map_location=device, weights_only=True)
+    if previous_stage_dir is not None:
+        previous_path = Path(previous_stage_dir) / "LATEST.pth"
+        state = torch.load(previous_path, map_location=device, weights_only=True)
         model.load_state_dict(state)
 
     for _ in range(epochs):

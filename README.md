@@ -30,7 +30,7 @@ pip install -r mcanet/requirements.txt
 - [`mcanet/lib/blocks.py`](mcanet/lib/blocks.py): basic convolution, batch normalization and ReLU building block.
 - [`mcanet/utils/sct_color_transfer.py`](mcanet/utils/sct_color_transfer.py): CPU-based Lab color-statistics transfer for CHW RGB arrays in [0, 255].
 - [`mcanet/utils/mask_overlap.py`](mcanet/utils/mask_overlap.py): per-image binary Dice diagnostic.
-- [`mcanet/train_source.py`](mcanet/train_source.py): a source-supervised training example using a caller-provided model, data loader, optimizer and loss. For new runs, the example optionally loads a preceding stage checkpoint and saves the final model as `LATEST.pth`.
+- [`mcanet/train_source.py`](mcanet/train_source.py): a source-supervised training example using a caller-provided model, data loader, optimizer and loss. The example provides stage initialization and checkpoint saving for new runs.
 
 ## 4. Server Training Workflow
 
