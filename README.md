@@ -15,22 +15,13 @@ Qualitative comparison figures are provided in [Results.zip](Results.zip).
 - `ETIS-Larib.pdf` shows examples of adaptation from ETIS-Larib to EndoScene and Kvasir-SEG.
 - `EndoTect.pdf` shows examples of adaptation from EndoTect to EndoScene and Kvasir-SEG.
 
-## 3. Implementation Components
-
-### 3.1. Environment
+## 3. Environment
 
 The provided code uses NumPy, OpenCV and PyTorch. Install its dependencies with:
 
 ```bash
 pip install -r mcanet/requirements.txt
 ```
-
-### 3.2. Code Organization
-
-- [`mcanet/lib/blocks.py`](mcanet/lib/blocks.py): basic convolution, batch normalization and ReLU building block.
-- [`mcanet/utils/sct_color_transfer.py`](mcanet/utils/sct_color_transfer.py): CPU-based Lab color-statistics transfer for CHW RGB arrays in [0, 255].
-- [`mcanet/utils/mask_overlap.py`](mcanet/utils/mask_overlap.py): per-image binary Dice diagnostic.
-- [`mcanet/train_source.py`](mcanet/train_source.py): a source-supervised training example using a caller-provided model, data loader, optimizer and loss. The example provides stage initialization and checkpoint saving for new runs.
 
 ## 4. Training Workflow
 
