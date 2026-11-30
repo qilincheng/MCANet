@@ -25,3 +25,26 @@ def train_source_epoch(model, loader, optimizer, loss_fn, device):
     if batches == 0:
         raise ValueError("The source loader is empty")
     return total_loss / batches
+
+
+def train_source_stage(model, loader, optimizer, loss_fn, device, epochs,
+                       checkpoint_dir, previous_checkpoint=None):
+    """Initialize from a preceding stage and save the final model state."""
+    from pathlib import Path
+    import torch
+
+    if epochs < 1:
+        raise ValueError("epochs must be positive")
+
+    if previous_checkpoint is not None:
+        state = torch.load(previous_checkpoint, map_location=device, weights_only=True)
+        model.load_state_dict(state)
+
+    for _ in range(epochs):
+        final_loss = train_source_epoch(model, loader, optimizer, loss_fn, device)
+
+    checkpoint_dir = Path(checkpoint_dir)
+    checkpoint_dir.mkdir(parents=True, exist_ok=True)
+    latest_path = checkpoint_dir / "LATEST.pth"
+    torch.save(model.state_dict(), latest_path)
+    return final_loss, latest_path
