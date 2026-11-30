@@ -32,9 +32,7 @@ pip install -r mcanet/requirements.txt
 - [`mcanet/utils/mask_overlap.py`](mcanet/utils/mask_overlap.py): per-image binary Dice diagnostic.
 - [`mcanet/train_source.py`](mcanet/train_source.py): a source-supervised training example using a caller-provided model, data loader, optimizer and loss. The example provides stage initialization and checkpoint saving for new runs.
 
-## 4. Server Training Workflow
-
-The following commands document the stage sequence of the server-side project. Run them from the corresponding server project checkout with its configured datasets and environment. They are workflow references, not commands for the standalone code components in this repository.
+## 4. Training Workflow
 
 ### 4.1. Transfer Tasks
 
@@ -47,7 +45,7 @@ The following commands document the stage sequence of the server-side project. R
 
 ### 4.2. Training
 
-The original project uses `run.sh` to launch the three stages. For example, the following commands launch the individual stages for ETIS-Larib to EndoScene:
+The original training project uses `run.sh` to launch the three stages. For example, the following commands launch the individual stages for ETIS-Larib to EndoScene:
 
 ```bash
 GPU=0 TASK=E2C STAGE=stage1 bash run.sh
@@ -59,13 +57,13 @@ GPU=0 TASK=E2C STAGE=stage3 bash run.sh
 - Stage II: multi-center feature alignment.
 - Stage III: target self-training and prediction refinement.
 
-The stages are launched together in the server project with:
+The three stages are launched together in the original training project with:
 
 ```bash
 GPU=0 TASK=E2C STAGE=all bash run.sh
 ```
 
-Change `TASK` to select another source/target pair and configure `DATA_ROOT` for the dataset location, as required by the server project.
+Change `TASK` to select another source/target pair and configure `DATA_ROOT` for the dataset location, as required by the training project.
 
 ## 5. License
 
